@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String                    @id @default(cuid())
+  email         String                    @unique
+  name          String
+  passwordHash  String
+  createdAt     DateTime                  @default(now())
+  memberships   Membership[]
+  posts         Post[]
+  messages      Message[]
+  conversations ConversationParticipant[]
+  uploadedFiles ConversationFile[]
+}
+
+model Board {
+  id          String       @id @default(cuid())
+  name        String
+  createdAt   DateTime     @default(now())
+  ownerId     String // add this
+  columns     Column[]
+  memberships Membership[]
+  posts       Post[]
+}
+
+model Membership {
+  id      String @id @default(cuid())
+  role    Role
+  userId  String
+  boardId String
+  user    User   @relation(fields: [userId], references: [id])
+  board   Board  @relation(fields: [boardId], references: [id])
+
+  @@unique([userId, boardId])
+}
+
+enum Role {
+  OWNER
+  MEMBER
+}
+
+model Column {
+  id      String @id @default(cuid())
+  title   String
+  order   Int
+  boardId String
+  board   Board  @relation(fields: [boardId], references: [id])
+  tasks   Task[]
+}
+
+model Task {
+  id        String   @id @default(cuid())
+  title     String
+  details   String?
+  order     Int
+  columnId  String
+  column    Column   @relation(fields: [columnId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id])
+  boardId  String
+  board    Board  @relation(fields: [boardId], references: [id])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  content        String
+  createdAt      DateTime     @default(now())
+  authorId       String
+  author         User         @relation(fields: [authorId], references: [id])
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+}
+
+model ConversationFile {
+  id             String       @id @default(cuid())
+  filename       String
+  mimetype       String
+  size           Int
+  path           String
+  uploadedAt     DateTime     @default(now())
+  uploaderId     String
+  uploader       User         @relation(fields: [uploaderId], references: [id])
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+}
+
+model Conversation {
+  id           String                    @id @default(cuid())
+  createdAt    DateTime                  @default(now())
+  participants ConversationParticipant[]
+  messages     Message[]
+  files        ConversationFile[]
+}
+
+model ConversationParticipant {
+  id             String       @id @default(cuid())
+  conversationId String
+  userId         String
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  user           User         @relation(fields: [userId], references: [id])
+
+  @@unique([conversationId, userId])
+}

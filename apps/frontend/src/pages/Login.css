@@ -1,0 +1,69 @@
+/* Login Page Container - This is for the entire page */
+.login {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* Horizontally centers the login form */
+  align-items: center; /* Vertically centers the login form */
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #0d0d0d; /* Matching background color from other components */
+  color: white; /* Default text color for the page */
+}
+
+/* Login Form Styling - This will make it look like a card */
+.login-form {
+  width: 100%;
+  max-width: 400px; /* A good size for a form card */
+  padding: 30px;
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Increased gap for better spacing */
+  box-sizing: border-box;
+}
+
+/* Form header */
+.login-form h2 {
+  text-align: center;
+  margin: 0;
+  color: #e0e0e0;
+}
+
+/* Input styling */
+.login-form input {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background-color: #1f1f1f;
+  color: white;
+  font-size: 1rem;
+  box-sizing: border-box; /* Ensures padding doesn't affect the width */
+  transition: border-color 0.3s;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: #574fd6; /* Highlight border on focus */
+}
+
+/* Button styling */
+.login-form button {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: none;
+  background-color: #574fd6;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+.login-form button:hover {
+  background-color: #6056e9;
+}
